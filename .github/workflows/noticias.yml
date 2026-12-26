@@ -1,0 +1,22 @@
+name: Noticias
+on:
+  schedule:
+    - cron: "*/15 * * * *"
+  workflow_dispatch:
+jobs:
+  gerar:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - run: pip install gtts
+      - run: python main.py
+      - run: |
+          python -c "from gtts import gTTS; t=open('noticia_para_ler.txt',encoding='utf-8').read(); gTTS(t, lang='pt').save('noticia.mp3')"
+      - uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          commit_message: nova noticia
