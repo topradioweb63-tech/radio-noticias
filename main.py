@@ -9,13 +9,13 @@ def limpar(texto):
   texto = texto.replace("g1", "").replace("G1", "").strip()
   return texto
 
-urls = ["https://g1.globo.com/rss/g1/mato-grosso/", "https://g1.globo.com/rss/g1/"]
+urls = ["https://g1.globo.com/rss/g1/mato-grosso/"
 noticias = []
 for url in urls:
   try:
     data = urllib.request.urlopen(url, timeout=15).read()
     root = ET.fromstring(data)
-    for item in root.findall(".//item")[:5]:
+    for item in root.findall(".//item")[:2]:
       titulo = limpar(item.findtext("title"))
       resumo = limpar(item.findtext("description"))
       if titulo:
@@ -24,7 +24,9 @@ for url in urls:
     print("erro", e)
 
 if noticias:
-  texto_final = "Top Radio Web informa.Fonte:G1. " + " . ".join(noticias[:3])
+  texto_final = texto_final = "Top Radio Web Informa. Fonte: G1. " + " ".join(noticias[:2])
+palavras = texto_final.split()
+texto_final = " ".join(palavras[:130])
   ultimo = ""
   if os.path.exists("ultima.txt"):
     ultimo = open("ultima.txt", encoding="utf-8").read()
