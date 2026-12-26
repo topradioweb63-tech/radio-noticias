@@ -9,7 +9,7 @@ def limpar(texto):
   texto = texto.replace("g1", "").replace("G1", "").strip()
   return texto
 
-urls = ["https://g1.globo.com/rss/g1/mato-grosso/"
+urls = ["https://g1.globo.com/rss/g1/mato-grosso/"]
 noticias = []
 for url in urls:
   try:
